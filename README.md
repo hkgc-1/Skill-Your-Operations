@@ -289,17 +289,6 @@ Skill-Your-Operations/
 
 ---
 
-## 🗺️ Roadmap
-
-- [ ] Linux support (AT-SPI accessibility API)
-- [ ] Windows support (UI Automation API)
-- [ ] Conditional branching in skills (if element exists → do X, else → do Y)
-- [ ] Skill composition (chain multiple skills together)
-- [ ] Community skill sharing marketplace
-- [ ] Browser extension for richer web element capture
-
----
-
 ## 📄 License
 
 MIT License — free to use, modify, and distribute.
