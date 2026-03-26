@@ -1,0 +1,216 @@
+{
+  "name": "download-arxiv-paper",
+  "description": "Download a paper from arXiv by searching for its title",
+  "app": "Google Chrome",
+  "params": [
+    {
+      "name": "paper_title",
+      "description": "The title of the paper to search for and download",
+      "default_value": "CoVe"
+    }
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "target": {
+        "role": "AXDockItem",
+        "title": "Google Chrome"
+      },
+      "dom_target": {},
+      "position": [
+        186,
+        911
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "app_focused",
+        "value": "Google Chrome",
+        "timeout": 10.0
+      },
+      "note": "Open Google Chrome"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "New tab"
+      },
+      "dom_target": {},
+      "position": [
+        584,
+        57
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Open new tab"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXTextField",
+        "title": "Address and search bar"
+      },
+      "dom_target": {},
+      "position": [
+        472,
+        99
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click address bar"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "arxiv.org"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Type arXiv URL"
+    },
+    {
+      "action": "press",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "key": "Return"
+      },
+      "wait_after": {
+        "type": "element_exists",
+        "value": "role:AXTextField,title:Search term or terms",
+        "timeout": 15.0
+      },
+      "note": "Navigate to arXiv, wait for search field to appear"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXTextField",
+        "title": "Search term or terms"
+      },
+      "dom_target": {},
+      "position": [
+        252,
+        433
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click search field"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "{{paper_title}}"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Type paper title to search for"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "Search"
+      },
+      "dom_target": {},
+      "position": [
+        1237,
+        435
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "3.0",
+        "timeout": 10.0
+      },
+      "note": "Search for paper, wait for results to load"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {
+        "link_text": "pdf"
+      },
+      "position": [
+        454,
+        627
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "element_exists",
+        "value": "role:AXButton,title:Download",
+        "timeout": 10.0
+      },
+      "note": "Click PDF link for the paper, wait for download button to appear"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "Download"
+      },
+      "dom_target": {},
+      "position": [
+        1372,
+        149
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "element_exists",
+        "value": "role:AXButton,title:Save",
+        "timeout": 10.0
+      },
+      "note": "Click download button, wait for save dialog"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "Save",
+        "identifier": "OKButton"
+      },
+      "dom_target": {},
+      "position": [
+        1073,
+        687
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Save the downloaded PDF file"
+    }
+  ],
+  "preconditions": [
+    "Google Chrome must be installed"
+  ],
+  "created_at": 1774432391.648027,
+  "version": "1"
+}

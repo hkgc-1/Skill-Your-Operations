@@ -1,0 +1,406 @@
+{
+  "name": "create-tencent-meeting-and-email-link",
+  "description": "Creates a Tencent meeting and emails the meeting link to a recipient",
+  "app": "TencentMeeting",
+  "params": [
+    {
+      "name": "recipient_name",
+      "description": "Name of the meeting recipient",
+      "default_value": "Jack"
+    },
+    {
+      "name": "recipient_email",
+      "description": "Email address of the recipient",
+      "default_value": "tom@gmail.com"
+    },
+    {
+      "name": "subject",
+      "description": "Email subject line",
+      "default_value": "meeting link"
+    },
+    {
+      "name": "sender_name",
+      "description": "Name of the sender",
+      "default_value": "Tom"
+    }
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "target": {
+        "role": "AXDockItem",
+        "title": "Launchpad"
+      },
+      "dom_target": {},
+      "position": [
+        289,
+        916
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Open Launchpad"
+    },
+    {
+      "action": "scroll_to_find",
+      "target": {
+        "role": "AXButton",
+        "title": "TencentMeeting"
+      },
+      "dom_target": {},
+      "position": [
+        639,
+        621
+      ],
+      "params": {
+        "direction": "up",
+        "max_scrolls": "5",
+        "scroll_amount": "1"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Scroll to find TencentMeeting in Launchpad"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "TencentMeeting"
+      },
+      "dom_target": {},
+      "position": [
+        728,
+        447
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "app_focused",
+        "value": "TencentMeeting",
+        "timeout": 15.0
+      },
+      "note": "Launch TencentMeeting"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {},
+      "position": [
+        620,
+        380
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click Start meeting button"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "PC Audio",
+        "identifier": "QApplication.BaseDialog.DialogWidget.MainWidget.QFAnimationTabWidget.TabPageContainer.PstnInMeetingAudioConcentLocalWidget.audio_connect_local_view_content.QWidget.op_btn"
+      },
+      "dom_target": {},
+      "position": [
+        724,
+        547
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Select PC Audio option"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {},
+      "position": [
+        673,
+        794
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Join the meeting"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {},
+      "position": [
+        821,
+        698
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click Copy ID and Link button"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXDockItem",
+        "title": "Launchpad"
+      },
+      "dom_target": {},
+      "position": [
+        316,
+        912
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Open Launchpad again"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "Microsoft Outlook"
+      },
+      "dom_target": {},
+      "position": [
+        1055,
+        441
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "app_focused",
+        "value": "Microsoft Outlook",
+        "timeout": 15.0
+      },
+      "note": "Launch Microsoft Outlook"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {},
+      "position": [
+        433,
+        249
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Dismiss meeting ID window"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "New Email, pressed"
+      },
+      "dom_target": {},
+      "position": [
+        158,
+        119
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "element_exists",
+        "value": "role:AXTextField,identifier:toTextField",
+        "timeout": 10.0
+      },
+      "note": "Click New Email button"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXTextField",
+        "title": "To Recipients",
+        "identifier": "toTextField"
+      },
+      "dom_target": {},
+      "position": [
+        627,
+        215
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click To field"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "{{recipient_email}}"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Type recipient email"
+    },
+    {
+      "action": "click",
+      "target": {},
+      "dom_target": {},
+      "position": [
+        686,
+        299
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "element_exists",
+        "value": "role:AXTextField,identifier:subjectTextField",
+        "timeout": 10.0
+      },
+      "note": "Select email from autocomplete"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXTextField",
+        "title": "Subject",
+        "identifier": "subjectTextField"
+      },
+      "dom_target": {},
+      "position": [
+        678,
+        271
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click Subject field"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "{{subject}}"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.3",
+        "timeout": 10.0
+      },
+      "note": "Type email subject"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXGroup",
+        "title": "Editor"
+      },
+      "dom_target": {},
+      "position": [
+        594,
+        362
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Click email body editor"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "Dear {{recipient_name}},\n\nPlease check the following meeting link:\n\n"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.3",
+        "timeout": 10.0
+      },
+      "note": "Type greeting and meeting introduction"
+    },
+    {
+      "action": "hotkey",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "keys": "cmd+v"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.3",
+        "timeout": 10.0
+      },
+      "note": "Paste meeting link from clipboard"
+    },
+    {
+      "action": "type",
+      "target": {},
+      "dom_target": {},
+      "position": null,
+      "params": {
+        "text": "\n\nBest,\n{{sender_name}}"
+      },
+      "wait_after": {
+        "type": "delay",
+        "value": "0.3",
+        "timeout": 10.0
+      },
+      "note": "Add closing signature"
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "AXButton",
+        "title": "Send, pressed"
+      },
+      "dom_target": {},
+      "position": [
+        549,
+        122
+      ],
+      "params": {},
+      "wait_after": {
+        "type": "delay",
+        "value": "0.5",
+        "timeout": 10.0
+      },
+      "note": "Send the email"
+    }
+  ],
+  "preconditions": [
+    "TencentMeeting must be installed",
+    "Microsoft Outlook must be installed and configured"
+  ],
+  "created_at": 1774489555.605279,
+  "version": "1"
+}
